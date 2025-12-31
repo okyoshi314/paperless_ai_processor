@@ -1,0 +1,42 @@
+[paperless]
+base_url = "https://paperless.example.com"
+api_token = "PASTE_API_TOKEN"
+page_size = 100
+ssl_verify = true
+ca_bundle = ""
+
+[tagging]
+namespace = "ai-task"
+
+[templates]
+template_document_type = "ai-template"
+model_field = "ai_model"
+mapping_field = "ai_mapping"
+options_field = "ai_options_1"
+options_field_2 = "ai_options_2"
+
+[providers.local]
+endpoint = "http://localhost:8080"
+mode = "chat"
+api_path = "/v1/chat/completions"
+health_path = "/health"
+model = "llama3:8b"
+temperature = 0.2
+top_p = 0.9
+timeout = 60
+docker_compose_file = "/data/llm/docker-compose.llama-cpp.yml"
+docker_service = "llama-cpp"
+idle_shutdown_minutes = 15
+startup_wait_seconds = 60
+lifecycle_state_file = "logs/llama-idle.json"
+
+[providers.infomaniak]
+api_key = "PASTE_INFOMANIAK_KEY"
+endpoint = "https://api.infomaniak.ai"
+
+[providers.openai]
+api_key = "PASTE_OPENAI_KEY"
+model = "gpt-4o-mini"
+
+[runtime]
+max_documents = 50
